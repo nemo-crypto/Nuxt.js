@@ -37,3 +37,13 @@ test("resource absence is 404 while upstream failures remain retryable 503", () 
 	assert.equal(getResourceStatus(null, new Error("timeout")), 503)
 	assert.equal(getResourceStatus({height: 1}, null), 200)
 })
+
+
+test("namespace collections distinguish missing records from malformed responses", () => {
+	const options = { first: true }
+	assert.equal(getResourceStatus([], null, options), 404)
+	assert.equal(getResourceStatus([{ namespace_id: "demo" }], null, options), 200)
+	for (const data of [{}, [null], ["invalid"], [[]]]) {
+		assert.equal(getResourceStatus(data, null, options), 503)
+	}
+})

@@ -29,7 +29,9 @@ export function serializeJsonLd(value) {
 	return JSON.stringify(value).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029")
 }
 
-export function getResourceStatus(data, error) {
+export function getResourceStatus(data, error, { first = false } = {}) {
 	if (error) return Number(error.statusCode || error.status) === 404 ? 404 : 503
-	return data == null || (Array.isArray(data) && data.length === 0) ? 404 : 200
+	if (data == null || (Array.isArray(data) && data.length === 0)) return 404
+	if (first && (!Array.isArray(data) || !data[0] || typeof data[0] !== "object" || Array.isArray(data[0]))) return 503
+	return 200
 }
