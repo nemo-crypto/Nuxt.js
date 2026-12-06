@@ -20,6 +20,12 @@ Nuxt 4 + Vue 3 blockchain explorer with SSR, shared SEO policies and Keplr walle
 
 [Demo 操作手册](docs/demos.md)
 
+### 找出交易详情如何处理不存在的记录
+
+在样例模式打开一条交易详情，然后复制地址并把交易标识替换成样例里不存在的值。对比有效详情和缺失详情的正文、HTTP 状态与页面标题。
+
+把实际状态与 SEO 测试对照，判断问题来自详情数据、路由还是页面元数据。 [查看相关代码或说明](tests/seo.test.mjs)
+
 ## 安装与运行
 
 先安装 [Git](https://git-scm.com/downloads) 和 [Node.js 24 LTS](https://nodejs.org/en/download)，Node 需要 24.15.0 或更新的 24.x。
