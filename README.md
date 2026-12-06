@@ -15,9 +15,10 @@ Nuxt 4 + Vue 3 blockchain explorer with SSR, shared SEO policies and Keplr walle
 
 ## 第一次动手
 
-1. 从 `pnpm dev:demo` 启动样例，打开 `http://localhost:9090`。
-2. 从区块列表进入详情，记下一个可搜索的标识，再从搜索入口返回同一条记录。
-3. 样例通了再接业务 API。如果只有详情页报错，先在浏览器 Network 确认请求路径和响应，再对照接口约定。[Demo 操作手册](docs/demos.md)
+1. 用 `pnpm dev:demo` 打开区块列表，复制一条区块标识。分别从列表、搜索和直接刷新详情页进入，确认三种方式得到相同的记录。
+2. 切换到实际数据源后，若样例可用而实际页面为空，先核对 `NUXT_PUBLIC_API_BASE`，再记录详情请求的 URL、状态码和响应结构。
+
+[Demo 操作手册](docs/demos.md)
 
 ## 安装与运行
 
