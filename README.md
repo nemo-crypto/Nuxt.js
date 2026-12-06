@@ -13,6 +13,12 @@ Nuxt 4 + Vue 3 blockchain explorer with SSR, shared SEO policies and Keplr walle
 - [架构与 SEO 设计](docs/architecture-seo.md)
 <!-- END project-discovery -->
 
+## 第一次动手
+
+1. 从 `pnpm dev:demo` 启动样例，打开 `http://localhost:9090`。
+2. 从区块列表进入详情，记下一个可搜索的标识，再从搜索入口返回同一条记录。
+3. 样例通了再接业务 API。如果只有详情页报错，先在浏览器 Network 确认请求路径和响应，再对照接口约定。[Demo 操作手册](docs/demos.md)
+
 ## 安装与运行
 
 先安装 [Git](https://git-scm.com/downloads) 和 [Node.js 24 LTS](https://nodejs.org/en/download)，Node 需要 24.15.0 或更新的 24.x。
