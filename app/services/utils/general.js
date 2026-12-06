@@ -39,45 +39,14 @@ export const shortHex = (hex) => {
 }
 
 export const splitAddress = (address, format = "string") => {
-	if (!address) return '--'
-
-	if (address?.startsWith("nubitvaloper")) {
-		return format === "array" ? [`nubitvaloper`, address.slice(-4)] : `nubitvaloper ••• ${address.slice(-4)}`
-	} else if (address?.startsWith("nubitvalcons")) {
-		return format === "array" ? [`nubitvalcons`, address.slice(-4)] : `nubitvalcons ••• ${address.slice(-4)}`
-	} else {
-		// return format === "array" ? ["nubit", address.slice(-4)] : `nubit ••• ${address.slice(-4)}`
-		return format === "array" ? ["nubit", address.slice(-4)] : `nubit ••• ${address.slice(-4)}`
-	}
+	if (!address) return format === "array" ? ["", ""] : "--"
+	const separator = address.lastIndexOf("1")
+	const prefix = separator > 0 && /^[a-z][a-z0-9]*$/i.test(address.slice(0, separator))
+		? address.slice(0, separator) : address.slice(0, 8)
+	return format === "array" ? [prefix, address.slice(-4)] : `${prefix} ••• ${address.slice(-4)}`
 }
 
-export const getNetworkName = () => {
-	const { hostname } = useRequestURL()
-
-	switch (hostname) {
-		case "nubit.io":
-			return "Mainnet"
-
-		case "mocha-4.nubit.io":
-			return "Mocha-4"
-
-		case "mocha.nubit.io":
-			return "Mocha-4"
-
-		case "arabica.nubit.io":
-			return "Arabica"
-
-		case "dev.nubit.io":
-			return "Development"
-
-		case "localhost":
-			return "Local"
-
-		default:
-			return "Unknown"
-	}
-}
-
+export const getNetworkName = () => useRuntimeConfig().public.networkName
 export const isMac = () => {
 	return navigator.platform.toUpperCase().indexOf("MAC") >= 0
 }

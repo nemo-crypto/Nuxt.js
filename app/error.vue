@@ -15,7 +15,7 @@ const appStore = useAppStore()
 const router = useRouter()
 const error = useError()
 useSeoMeta({
-	title: () => `${error.value?.statusCode || 500} - Nubit Explorer`,
+	title: () => `${error.value?.statusCode || 500} - Chain Explorer`,
 	robots: "noindex, follow",
 })
 
@@ -30,12 +30,9 @@ const handleBack = () => {
 }
 
 const getGithubIssueLink = computed(() => {
-	let link = `https://github.com/RiemaLabs/nubit-da-explorer/issues/new?labels=bug&title=[${error.value.statusCode}] ${error.value.statusMessage || error.value.message
-		}`
-
-	if (error.value.statusCode === 500) link += `&body=Link: ${error.value.url}. ${error.value.statusMessage}`
-
-	return link
+	const url = new URL("https://github.com/nemo-crypto/Nuxt.js/issues/new")
+	url.searchParams.set("title", "Explorer error " + (error.value.statusCode || 500))
+	return url.href
 })
 </script>
 

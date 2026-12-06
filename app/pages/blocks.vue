@@ -14,9 +14,9 @@ import { comma, space, formatBytes } from "@/services/utils"
 import { fetchBlocks, fetchBlocksCount } from "@/services/api/block"
 
 useExplorerSeo({
-	title: () => "Blocks - Nubit Explorer",
-	description: () => "Blocks in the Nubit Blockchain. Hash, proposer, transactions count, events, blobs size and fee are shown.",
-	image: "/img/seo/blocks.png",
+	title: () => "Blocks - Chain Explorer",
+	description: () => "Blocks in the configured chain. Hash, proposer, transactions count, events, blobs size and fee are shown.",
+	image: "/img/seo/main.png",
 })
 
 const route = useRoute()

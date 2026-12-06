@@ -20,7 +20,7 @@ defineOgImage("ValidatorImage", {
 })
 
 useExplorerSeo({
-	title: () => `Validator ${validator.value?.moniker} - Nubit Explorer`,
+	title: () => `Validator ${validator.value?.moniker} - Chain Explorer`,
 	description: () => `Validator ${validator.value?.moniker} blocks, metadata, uptime, rates, social links, contacts and other data.`,
 	dynamicImage: true,
 })

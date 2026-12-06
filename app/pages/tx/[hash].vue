@@ -18,8 +18,8 @@ defineOgImage("TxImage", {
 })
 
 useExplorerSeo({
-	title: () => `Transaction ${tx.value?.hash.toUpperCase().slice(0, 4)} ••• ${tx.value?.hash.toUpperCase().slice(-4)} - Nubit Explorer`,
-	description: () => `Nubit Transaction ${tx.value?.hash.toUpperCase().slice(0, 4)} ••• ${tx.value?.hash
+	title: () => `Transaction ${tx.value?.hash.toUpperCase().slice(0, 4)} ••• ${tx.value?.hash.toUpperCase().slice(-4)} - Chain Explorer`,
+	description: () => `Transaction ${tx.value?.hash.toUpperCase().slice(0, 4)} ••• ${tx.value?.hash
 				.toUpperCase()
 				.slice(-4)}. The timestamp, hash, events, messages, metadata, gas used.`,
 	dynamicImage: true,

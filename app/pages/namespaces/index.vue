@@ -13,9 +13,9 @@ import { space, formatBytes, comma, getNamespaceID } from "@/services/utils"
 import { fetchNamespaces, fetchNamespacesCount } from "@/services/api/namespace"
 
 useExplorerSeo({
-	title: () => "Namespaces - Nubit Explorer",
-	description: () => "Namespaces in the Nubit Blockchain. Namespace ID, size, version, Submit Blob Payment are shown.",
-	image: "/img/seo/namespaces.png",
+	title: () => "Namespaces - Chain Explorer",
+	description: () => "Namespaces in the configured chain. Namespace ID, size, version, Submit Blob Payment are shown.",
+	image: "/img/seo/main.png",
 })
 
 const route = useRoute()

@@ -600,31 +600,11 @@ const rawOtherActions = [
 	{
 		type: "callback",
 		icon: "arrow-narrow-up-right",
-		title: "Go to Discord",
-		subtitle: "Quicklink",
-		runText: "Open Discord",
-		callback: () => {
-			window.open("https://discord.gg/nubit", "_blank")
-		},
-	},
-	{
-		type: "callback",
-		icon: "arrow-narrow-up-right",
-		title: "Go to Twitter",
-		subtitle: "Quicklink",
-		runText: "Open Twitter",
-		callback: () => {
-			window.open("https://twitter.com/Nubit_org", "_blank")
-		},
-	},
-	{
-		type: "callback",
-		icon: "arrow-narrow-up-right",
 		title: "Go to Github",
 		subtitle: "Quicklink",
 		runText: "Open Github",
 		callback: () => {
-			window.open("https://github.com/RiemaLabs", "_blank")
+			window.open("https://github.com/nemo-crypto/Nuxt.js", "_blank", "noopener,noreferrer")
 		},
 	},
 ]

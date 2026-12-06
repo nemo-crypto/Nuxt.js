@@ -1,4 +1,6 @@
 <script setup>
+import { isDemoMode } from "#shared/utils/explorer-config.js"
+
 import "hover.css"
 import "animate.css"
 /** Services */
@@ -14,6 +16,9 @@ import { fetchHead } from "@/services/api/main"
 /** Store */
 import { useAppStore } from "@/store/app"
 import { useBookmarksStore } from "@/store/bookmarks"
+const config = useRuntimeConfig().public
+const { apiBase, wsUrl } = config
+const demo = isDemoMode(config)
 const appStore = useAppStore()
 const bookmarksStore = useBookmarksStore()
 let unsubscribeBookmarks
@@ -23,13 +28,14 @@ onBeforeUnmount(() => {
 })
 
 onMounted(async () => {
+	if (demo || !apiBase) return
 	unsubscribeBookmarks = bookmarksStore.$subscribe((mutation, state) => {
 		localStorage.setItem("bookmarks", JSON.stringify(state.bookmarks))
 	})
 	const head = await fetchHead()
 	if (head) appStore.lastHead = head
 
-	Socket.init()
+	if (wsUrl) Socket.init()
 
 	if (localStorage.bookmarks) {
 		bookmarksStore.bookmarks = JSON.parse(localStorage.bookmarks)
@@ -42,12 +48,6 @@ onMounted(async () => {
 		Socket.close()
 	}
 
-	window.dataLayer = window?.dataLayer || []
-	function gtag() {
-		dataLayer.push(arguments)
-	}
-	gtag("js", new Date())
-	gtag("config", "G-M6NP8RB5YP")
 })
 </script>
 
@@ -61,7 +61,7 @@ onMounted(async () => {
 		<div id="dropdown" />
 		<div id="popover" />
 
-		<ModalsManager />
+		<ModalsManager v-if="!demo" />
 		<Notifications />
 	</NuxtLayout>
 </template>

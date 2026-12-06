@@ -7,7 +7,7 @@ import { Dropdown, DropdownItem, DropdownDivider } from "@/components/ui/Dropdow
 
 /** Services */
 import { suggestChain, getAccounts, disconnect } from "@/services/keplr"
-import { chains } from "@/services/chains"
+import { useWalletChain } from "@/services/chains"
 
 /** API */
 import { fetchAddressByHash } from "@/services/api/address"
@@ -25,18 +25,8 @@ const router = useRouter()
 const isWalletAvailable = ref(false)
 const isFetchingAccounts = ref(false)
 
-const { hostname } = useRequestURL()
-
-switch (hostname) {
-
-	case "localhost":
-		appStore.network = chains
-		break
-
-	default:
-		appStore.network = chains
-}
-
+const chain = useWalletChain()
+appStore.network = chain
 
 const getBalance = async () => {
 	const key = await window.keplr.getKey(appStore.network.chainId)
@@ -45,7 +35,7 @@ const getBalance = async () => {
 		const { data } = await fetchAddressByHash(key.bech32Address)
 
 		if (data.value?.balance) {
-			appStore.balance = parseFloat(data.value.balance.spendable / 1_000_000) || 0
+			appStore.balance = parseFloat(data.value.balance.spendable / 10 ** chain.currencies[0].coinDecimals) || 0
 		}
 	}
 }
@@ -55,7 +45,8 @@ onMounted(async () => {
 })
 
 const handleConnect = async () => {
-	if (!!window.keplr) {
+	if (!chain) return
+	if (window.keplr) {
 		try {
 			await suggestChain(appStore.network)
 			isFetchingAccounts.value = true
@@ -128,7 +119,7 @@ const handleDisconnect = () => {
 		<template #popup>
 			<DropdownItem @click="modalsStore.open('send')">
 				<img style="margin-right: 8px;" width="22" height="22" src="/img/sendTx.png" />
-				Send NUB
+				Send tokens
 			</DropdownItem>
 			<DropdownItem @click="modalsStore.open('pfb')">
 				<img style="margin-right: 8px;" width="22" height="22" src="/img/sendBlob.png" />

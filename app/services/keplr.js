@@ -51,7 +51,7 @@ export const sendSubmitBlobPayment = async (network, sender, proto, fee, blob) =
 	const tx = TxBody.encode(
 		TxBody.fromPartial({
 			messages: proto,
-			memo: "Sent via Explorer.nubit.org",
+			memo: "Sent via Chain Explorer",
 		}),
 	).finish()
 
@@ -174,7 +174,7 @@ export const sendMsgs = async (network, sender, proto, fee) => {
 	const tx = TxBody.encode(
 		TxBody.fromPartial({
 			messages: proto,
-			memo: "Sent via Explorer.nubit.org",
+			memo: "Sent via Chain Explorer",
 		}),
 	).finish()
 

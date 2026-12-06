@@ -1,4 +1,5 @@
 <script setup>
+const { coinSymbol } = useRuntimeConfig().public
 /** UI */
 import { Dropdown, DropdownItem } from "@/components/ui/Dropdown"
 import Button from "@/components/ui/Button.vue"
@@ -622,7 +623,7 @@ const handleOpenQRModal = () => {
 									:amount="{ value: totalBalance }"
 									:styles="{ amount: { size: '13' ,color:'yellowNew' }, currency: { size: '13', color: 'yellowNew' } }"
 								/>
-								<!-- <Text size="13" weight="600" color="primary" selectable>{{ tia(totalBalance).toLocaleString('en-US') }} NUB</Text> -->
+								<!-- <Text size="13" weight="600" color="primary" selectable>{{ tia(totalBalance).toLocaleString('en-US') }} {{ coinSymbol }}</Text> -->
 							</Flex>
 
 							<Icon

@@ -1,4 +1,5 @@
 <script setup>
+const { coinSymbol } = useRuntimeConfig().public
 /** Vendor */
 import { DateTime } from "luxon"
 
@@ -70,7 +71,7 @@ const props = defineProps({
 							<Text size="13" weight="600" :color="parseFloat(j.burned) ? 'primary' : 'tertiary'">
 								{{ tia(j.burned) }}
 							</Text>
-							<Text size="13" weight="600" color="tertiary"> NUB </Text>
+							<Text size="13" weight="600" color="tertiary"> {{ coinSymbol }} </Text>
 						</Flex>
 					</td>
 				</tr>

@@ -1,4 +1,5 @@
 <script setup>
+const { baseDenom } = useRuntimeConfig().public
 /** Vendor */
 import { DateTime } from "luxon"
 
@@ -100,7 +101,7 @@ onMounted(async () => {
 								<Flex direction="column" gap="8">
 									<Flex align="center" gap="12" justify="between" wide>
 										<Text color="secondary">Gas Price</Text>
-										<Text color="primary">{{ parseFloat(hour.value).toFixed(4) }} UNUB</Text>
+										<Text color="primary">{{ parseFloat(hour.value).toFixed(4) }} {{ baseDenom }}</Text>
 									</Flex>
 									<Flex align="center" gap="12" justify="between" wide>
 										<Text color="secondary">Time</Text>

@@ -45,8 +45,8 @@ const periods = ref([
 const selectedPeriod = computed(() => periods.value[selectedPeriodIdx.value])
 
 useExplorerSeo({
-	title: () => `Nubit Gas Tracker`,
-	description: () => `Gas Tracker for Nubit Blockchain. Gas price, efficiency, etc.`,
+	title: () => `Gas Tracker`,
+	description: () => `Gas Tracker for the configured network. Gas price, efficiency, etc.`,
 })
 </script>
 

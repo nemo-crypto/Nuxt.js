@@ -60,11 +60,6 @@ export const tia = (amount, decimal = 6) => {
 	return truncateDecimalPart(parseInt(amount) / 1_000_000, decimal)
 }
 
-export const unub = (amount) => {
-	if (!amount || !parseInt(amount)) return 0
-	return parseInt(amount)
-}
-
 export const truncateDecimalPart = (amount, decimal = 6) => {
 	if (!amount) return 0
 

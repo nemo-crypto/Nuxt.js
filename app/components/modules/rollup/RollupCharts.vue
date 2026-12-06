@@ -1,4 +1,5 @@
 <script setup>
+const { coinSymbol } = useRuntimeConfig().public
 /** Vendor */
 import * as d3 from "d3"
 import { DateTime } from "luxon"
@@ -526,7 +527,7 @@ onBeforeUnmount(() => {
 									:style="{ opacity: Math.max(...feeSeries.map((d) => d.value)) ? 1 : 0 }">
 									{{ tia(Math.max(...feeSeries.map((d) => d.value)), 0) > 1
 			? tia(Math.max(...feeSeries.map((d) => d.value)), 0)
-			: tia(Math.max(...feeSeries.map((d) => d.value)), 2) }} NUB
+			: tia(Math.max(...feeSeries.map((d) => d.value)), 2) }} {{ coinSymbol }}
 								</Text>
 								<Skeleton v-else-if="!feeSeries.length" w="32" h="12" />
 
@@ -538,7 +539,7 @@ onBeforeUnmount(() => {
 		}">
 									{{ tia(Math.round(Math.max(...feeSeries.map((d) => d.value)) / 2), 0) > 1
 			? tia(Math.round(Math.max(...feeSeries.map((d) => d.value)) / 2), 0)
-			: tia(Math.round(Math.max(...feeSeries.map((d) => d.value)) / 2), 2) }} NUB
+			: tia(Math.round(Math.max(...feeSeries.map((d) => d.value)) / 2), 2) }} {{ coinSymbol }}
 								</Text>
 								<Skeleton v-else-if="!feeSeries.length" w="24" h="12" />
 
@@ -587,7 +588,7 @@ onBeforeUnmount(() => {
 										<Flex align="center" gap="16">
 											<Text size="12" weight="600" color="secondary">Spent</Text>
 											<Text size="12" weight="600" color="primary"> {{ tia(tooltipText) }}
-												NUB</Text>
+												{{ coinSymbol }}</Text>
 										</Flex>
 									</Flex>
 								</div>

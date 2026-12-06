@@ -21,7 +21,7 @@ defineOgImage("NamespaceImage", {
 })
 
 useExplorerSeo({
-	title: () => `Namespace ${getNamespaceID(namespace.value?.namespace_id)} - Nubit Explorer`,
+	title: () => `Namespace ${getNamespaceID(namespace.value?.namespace_id)} - Chain Explorer`,
 	description: () => `Namespace ${getNamespaceID(namespace.value?.namespace_id)} blobs, messages, metadata and other data.`,
 	dynamicImage: true,
 })

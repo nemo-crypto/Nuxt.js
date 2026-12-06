@@ -5,7 +5,7 @@ import { once } from "node:events"
 import { randomBytes } from "node:crypto"
 
 const site = "https://seo-test.example.com"
-const block = { height: 123, message_types: [], hash: "ab".repeat(32), time: "2026-11-09T00:00:00Z", proposer: {moniker: "SEO fixture validator", cons_address: "nubitvalcons1234567890"}, stats: {block_time: 1000, bytes_in_block: 128, blobs_count: 0, blobs_size: 0, events_count: 0, fee: "0", tx_count: 0} }
+const block = { height: 123, message_types: [], hash: "ab".repeat(32), time: "2026-11-09T00:00:00Z", proposer: {moniker: "SEO fixture validator", cons_address: "demovalcons1234567890"}, stats: {block_time: 1000, bytes_in_block: 128, blobs_count: 0, blobs_size: 0, events_count: 0, fee: "0", tx_count: 0} }
 const requests = []
 const api = createServer((req, res) => {
 	const url = new URL(req.url, "http://localhost")
@@ -25,9 +25,9 @@ api.listen(0, "127.0.0.1")
 await once(api, "listening")
 const apiBase = `http://127.0.0.1:${api.address().port}/v1`
 
-async function startApp(indexable) {
+async function startApp(indexable, demo = false) {
 	const child = spawn(process.execPath, [".output/server/index.mjs"], {
-		env: { ...process.env, HOST: "127.0.0.1", PORT: "0", NUXT_SITE_URL: site, NUXT_SITE_INDEXABLE: String(indexable), NUXT_PUBLIC_API_BASE: apiBase, NUXT_APP_SECRET: randomBytes(32).toString("hex") },
+		env: { ...process.env, HOST: "127.0.0.1", PORT: "0", NUXT_SITE_URL: site, NUXT_SITE_INDEXABLE: String(indexable), NUXT_PUBLIC_DEMO: String(demo), NUXT_PUBLIC_API_BASE: apiBase, NUXT_APP_SECRET: randomBytes(32).toString("hex") },
 		stdio: ["ignore", "pipe", "pipe"],
 	})
 	let logs = ""
@@ -67,7 +67,7 @@ try {
 	app = await startApp(true)
 	const home = (await get(app, "/?utm_source=test")).body
 	assert.equal(canonical(home), `${site}/`)
-	assert.equal(home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]*>/g, "").trim(), "Nubit Explorer")
+	assert.equal(home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]*>/g, "").trim(), "Chain Explorer")
 	assert.match(meta(home, "og:image"), new RegExp(`${site}/img/seo/main.png`))
 	assert.match(meta(home, "twitter:card"), /summary_large_image/)
 	const schemas = [...home.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].map(match => JSON.parse(match[1]))
@@ -117,7 +117,19 @@ try {
 	const preview = await get(app, "/")
 	assert.match(preview.res.headers.get("x-robots-tag"), /noindex/)
 	assert.match(meta(preview.body, "robots"), /noindex/)
-	console.log("PASS: SSR content, canonical pagination, social metadata, JSON-LD, noindex, sitemap, robots, five resource 404/503 paths and staging indexing policy")
+	await get(app, "/demo", 404)
+	await stopApp(app)
+	const requestCount = requests.length
+	app = await startApp(true, true)
+	assert.equal((await get(app, "/", 302)).res.headers.get("location"), "/demo")
+	assert.deepEqual(JSON.parse((await get(app, "/api/health")).body), { status: "ok" })
+	const demo = await get(app, "/demo?view=transactions&record=DEMO-TX-002")
+	assert.match(demo.res.headers.get("x-robots-tag"), /noindex/)
+	assert.match(demo.body, /Demo mode/)
+	assert.match(demo.body, /Insufficient balance/)
+	assert.match((await get(app, "/robots.txt")).body, /Disallow: \/\n/)
+	assert.equal(requests.length, requestCount, "Demo must not request the configured indexer")
+	console.log("PASS: SSR content, canonical pagination, social metadata, JSON-LD, noindex, sitemap, robots, five resource 404/503 paths staging indexing policy and the offline demo")
 } finally {
 	if (app?.child.exitCode === null && !app.child.killed) await stopApp(app)
 	api.close()

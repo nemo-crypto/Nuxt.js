@@ -1,4 +1,6 @@
 <script setup>
+const { coinSymbol } = useRuntimeConfig().public
+import { splitAddress } from "@/services/utils/general"
 /** Vendor */
 import { DateTime } from "luxon"
 
@@ -35,11 +37,11 @@ const bgStyles = computed(() => {
 			<div :style="{ display: 'flex', alignItems: 'center' }">
 				<span :style="{ fontSize: '70px', color: 'rgba(255,255,255, 0.9)' }">addr</span>
 				<span :style="{ fontSize: '70px', color: 'rgba(255,255,255, 0.3)' }">('</span>
-				<span :style="{ fontSize: '70px', color: '#FF8351' }"> nubit•••{{ address.hash.slice(-4) }} </span>
+				<span :style="{ fontSize: '70px', color: '#FF8351' }"> {{ splitAddress(address.hash) }} </span>
 				<span :style="{ fontSize: '70px', color: 'rgba(255,255,255, 0.3)' }">')</span>
 			</div>
 
-			<span :style="{ fontSize: '40px', color: 'rgba(255,255,255, 0.7)' }"> {{ comma(tia(address.balance.spendable)) }} NUB </span>
+			<span :style="{ fontSize: '40px', color: 'rgba(255,255,255, 0.7)' }"> {{ comma(tia(address.balance.spendable)) }} {{ coinSymbol }} </span>
 
 			<div :style="{ display: 'flex', flexDirection: 'column', gap: '24px' }">
 				<div :style="{ display: 'flex', gap: '12px' }">

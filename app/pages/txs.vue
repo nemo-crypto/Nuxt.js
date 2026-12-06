@@ -21,9 +21,9 @@ import { MsgTypes } from "@/services/constants/messages"
 import { fetchTransactions } from "@/services/api/tx"
 
 useExplorerSeo({
-	title: () => "Transactions - Nubit Explorer",
-	description: () => "Transactions in the Nubit Blockchain. Hash, messages, timestamp, block height, gas usage, events count are shown.",
-	image: "/img/seo/txs.png",
+	title: () => "Transactions - Chain Explorer",
+	description: () => "Transactions in the configured chain. Hash, messages, timestamp, block height, gas usage, events count are shown.",
+	image: "/img/seo/main.png",
 })
 
 const route = useRoute()

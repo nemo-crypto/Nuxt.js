@@ -1,6 +1,10 @@
+import { isDemoMode } from "#shared/utils/explorer-config.js"
 // 仅抓取最近 100 个区块和交易，缓存 5 分钟，不扫描整条链。
 export default defineCachedEventHandler(async (event) => {
-	const base = useRuntimeConfig(event).public.apiBase.replace(/\/$/, "")
+	const config = useRuntimeConfig(event).public
+	if (isDemoMode(config) || !config.apiBase) return []
+	const { apiBase } = config
+	const base = apiBase.replace(/\/$/, "")
 	const results = await Promise.allSettled([
 		$fetch<unknown>(`${base}/block`, { query: { limit: 100, sort: "desc" }, timeout: 5000, retry: 0 }),
 		$fetch<unknown>(`${base}/tx`, { query: { limit: 100, sort: "desc" }, timeout: 5000, retry: 0 }),

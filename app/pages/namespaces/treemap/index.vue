@@ -1,7 +1,7 @@
 <script setup>
 useExplorerSeo({
-	title: "Namespace Treemap - Nubit Explorer",
-	description: "Explore Nubit namespace data usage in an interactive treemap.",
+	title: "Namespace Treemap - Chain Explorer",
+	description: "Explore namespace data usage in an interactive treemap.",
 	noindex: true,
 })
 

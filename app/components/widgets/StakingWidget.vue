@@ -1,4 +1,5 @@
 <script setup>
+const { coinSymbol } = useRuntimeConfig().public
 /** UI */
 import Tooltip from "@/components/ui/Tooltip.vue"
 
@@ -108,11 +109,11 @@ onMounted(() => {
 						</Text>
 
 						<Text size="12" weight="600" color="secondary">
-								{{ abbreviate(totalSupply, 2) }} NUB
+								{{ abbreviate(totalSupply, 2) }} {{ coinSymbol }}
 						</Text>
 						<!-- <Tooltip>
 							<Text size="12" weight="600" color="secondary">
-								{{ abbreviate(totalSupply, 2) }} NUB
+								{{ abbreviate(totalSupply, 2) }} {{ coinSymbol }}
 							</Text>
 
 							<template #content>
@@ -129,12 +130,12 @@ onMounted(() => {
 						</Text>
 
 						<Text size="12" weight="600" color="secondary">
-								{{ abbreviate(totalVotingPower) }} NUB
+								{{ abbreviate(totalVotingPower) }} {{ coinSymbol }}
 						</Text>
 
 						<!-- <Tooltip>
 							<Text size="12" weight="600" color="secondary">
-								{{ abbreviate(totalVotingPower) }} NUB
+								{{ abbreviate(totalVotingPower) }} {{ coinSymbol }}
 							</Text>
 
 							<template #content>

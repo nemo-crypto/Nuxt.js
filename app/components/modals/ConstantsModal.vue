@@ -114,9 +114,9 @@ const handleCopy = (target) => {
 <template>
 	<Modal :show="show" @onClose="emit('onClose')" width="600" focus>
 		<Flex direction="column" gap="24">
-			<Text size="14" weight="600" color="primary">Nubit Constants</Text>
+			<Text size="14" weight="600" color="primary">Network Constants</Text>
 
-			<Input v-model="searchTerm" placeholder="Search through nubit constants" />
+			<Input v-model="searchTerm" placeholder="Search through network constants" />
 
 			<Flex direction="column" gap="12" :class="$style.constants">
 				<Flex v-for="mod in filteredModules" :key="mod.name" direction="column" gap="12" :class="$style.module">

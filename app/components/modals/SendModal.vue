@@ -46,7 +46,6 @@ const addressError = ref("")
 const addressSuccess = ref(false)
 const isAddressNotFound = ref(false)
 
-// liweis: nubit1mn07g3w527lc0zgt47456pglq8le9gyt2zkwzg
 
 const estimatedGasLimit = ref(0)
 const customGasLimit = ref(0)
@@ -113,35 +112,18 @@ watch(
 	},
 )
 
-watch(
-	() => address.value,
-	async () => {
-		if (!address.value) return
-
-		isAddressNotFound.value = false
-
-		if ((!address.value.startsWith("nubit") && address.value.length > 8) || address.value.length > 47) {
-			addressError.value = "Validation error"
-			return
-		}
-
-		if (address.value === appStore.address) {
-			addressError.value = "Destination is your own wallet"
-			return
-		}
-
-		if (address.value.startsWith("nubit") && address.value.length === 47) {
-			addressSuccess.value = true
-
-			const { data } = await search(address.value)
-			if (!data.value.length) isAddressNotFound.value = true
-		} else {
-			addressSuccess.value = false
-		}
-
-		addressError.value = ""
-	},
-)
+const denomination = computed(() => appStore.network?.currencies?.[0])
+const feeDenomination = computed(() => appStore.network?.feeCurrencies?.[0])
+const validRecipient = computed(() => {
+	const prefix = appStore.network?.bech32Config?.bech32PrefixAccAddr
+	return Boolean(prefix && address.value?.startsWith(prefix + "1") && /^[a-z0-9]{12,90}$/.test(address.value))
+})
+watch(address, () => {
+	addressSuccess.value = validRecipient.value && address.value !== appStore.address
+	isAddressNotFound.value = false
+	addressError.value = address.value && !addressSuccess.value ? "Enter a valid recipient for the configured network." : ""
+	estimatedGasLimit.value = 0
+})
 
 const calcGasFee = (target) => {
 	const gasLimit = typeof estimatedGasLimit.value === "number" ? estimatedGasLimit.value : estimatedGasLimit.value.replaceAll(" ", "")
@@ -149,15 +131,17 @@ const calcGasFee = (target) => {
 }
 
 const runGasLimitEstimation = async () => {
+	if (!appStore.address || !addressSuccess.value || !denomination.value || !feeDenomination.value) return
+
 	const protoMsgs = {
 		typeUrl: "/cosmos.bank.v1beta1.MsgSend",
 		value: MsgSend.encode({
-			fromAddress: "nubit185nxndy8jth358ulxjxc297ecnvpj3vpa7s76x",
-			toAddress: "nubit1m2h5nmphceylvqxu2jgrsc2v055sajs6krwq4m",
+			fromAddress: appStore.address,
+			toAddress: address.value,
 			amount: [
 				{
-					denom: "unub",
-					amount: DecUtils.getTenExponentN(6).mul(new Dec(1)).truncate().toString(),
+					denom: denomination.value.coinMinimalDenom,
+					amount: DecUtils.getTenExponentN(denomination.value.coinDecimals).mul(new Dec(1)).truncate().toString(),
 				},
 			],
 		}).finish(),
@@ -165,9 +149,9 @@ const runGasLimitEstimation = async () => {
 
 	const gasUsed = await simulateMsgs(
 		appStore.network,
-		"nubit185nxndy8jth358ulxjxc297ecnvpj3vpa7s76x",
+		appStore.address,
 		[protoMsgs],
-		[{ denom: "unub", amount: "1" }],
+		[{ denom: denomination.value.coinMinimalDenom, amount: "1" }],
 	)
 	estimatedGasLimit.value = parseInt(gasUsed)
 }
@@ -190,7 +174,7 @@ watch(
 	async () => {
 		if (props.show) {
 			if (!appStore.address?.length) {
-				warningBannerText.value = "Keplr wallet connection is required to send NUB."
+				warningBannerText.value = "Keplr wallet connection is required to send tokens."
 			} else {
 				warningBannerText.value = "The transaction will be performed on the test network."
 			}
@@ -214,6 +198,7 @@ watch(
 )
 
 const handleContinue = async () => {
+	if (!addressSuccess.value || !denomination.value || !feeDenomination.value) return
 	const key = await window.keplr?.getKey(appStore.network.chainId)
 
 	const proto = [
@@ -224,8 +209,8 @@ const handleContinue = async () => {
 				toAddress: address.value,
 				amount: [
 					{
-						denom: "unub",
-						amount: DecUtils.getTenExponentN(6)
+						denom: denomination.value.coinMinimalDenom,
+						amount: DecUtils.getTenExponentN(denomination.value.coinDecimals)
 							.mul(new Dec(parseFloat(amount.value)))
 							.truncate()
 							.toString(),
@@ -237,7 +222,7 @@ const handleContinue = async () => {
 	const stdFee = {
 		amount: [
 			{
-				denom: "nubit",
+				denom: feeDenomination.value.coinMinimalDenom,
 				amount: 0,
 			},
 		],
@@ -311,7 +296,7 @@ const handleContinue = async () => {
 
 					<Flex direction="column" gap="6" :class="$style.metadata">
 						<Text size="16" weight="600" color="yellowNew">
-							{{ appStore.balance }} NUB
+							{{ appStore.balance }} {{ denomination?.coinDenom }}
 							<!-- <Text size="13" weight="500" color="secondary">
 								${{ (appStore.balance * parseFloat(appStore.currentPrice.close)).toFixed(2) }}
 							</Text> -->
@@ -343,7 +328,7 @@ const handleContinue = async () => {
 						label="Amount"
 						placeholder="0.00"
 						ref="inputEl"
-						suffix="NUB"
+						:suffix="denomination?.coinDenom"
 						autofocus
 						disable-paste
 					>
@@ -429,7 +414,7 @@ const handleContinue = async () => {
 								:class="[$style.select_item, selectedGasFee === item.name && $style.active]"
 							>
 								<Text size="13" weight="600" color="primary">{{ item.name }}</Text>
-								<Text size="12" weight="500" color="secondary">{{ calcGasFee(item.name) }} UNUB</Text>
+								<Text size="12" weight="500" color="secondary">{{ calcGasFee(item.name) }} {{ feeDenomination?.coinMinimalDenom }}</Text>
 							</Flex>
 						</Flex>
 					</Flex>
@@ -444,13 +429,13 @@ const handleContinue = async () => {
 							<template #content>
 								<Flex direction="column" gap="6">
 									<Text color="tertiary">
-										Fast: <Text color="secondary">{{ appStore.gas.fast }}</Text> UNUB
+										Fast: <Text color="secondary">{{ appStore.gas.fast }}</Text> {{ feeDenomination?.coinMinimalDenom }}
 									</Text>
 									<Text color="tertiary">
-										Median: <Text color="secondary">{{ appStore.gas.median }}</Text> UNUB
+										Median: <Text color="secondary">{{ appStore.gas.median }}</Text> {{ feeDenomination?.coinMinimalDenom }}
 									</Text>
 									<Text color="tertiary">
-										Slow: <Text color="secondary">{{ appStore.gas.slow }}</Text> UNUB
+										Slow: <Text color="secondary">{{ appStore.gas.slow }}</Text> {{ feeDenomination?.coinMinimalDenom }}
 									</Text>
 								</Flex>
 							</template>

@@ -1,6 +1,6 @@
-# Nubit Explorer · Nuxt 4 区块链浏览器
+# Chain Explorer · Nuxt 4 区块链浏览器
 
-基于 Nuxt 4.6.4、Vue 3.5.45、Pinia 4.1.0 和 Sass，提供区块、交易、地址、验证人、命名空间、Gas 与本地书签页面，并集成 Keplr 钱包。链节点、索引 API 和 WebSocket 由外部服务提供。
+基于 Nuxt 4.7.1、Vue 3.5.47、Pinia 4.1.0 和 Sass，提供区块、交易、地址、验证人、命名空间、Gas 与本地书签页面，并集成 Keplr 钱包。链节点、索引 API 和 WebSocket 由外部服务提供。
 
 <!-- BEGIN project-discovery -->
 ## 项目定位与实践入口
@@ -15,18 +15,21 @@ Nuxt 4 + Vue 3 blockchain explorer with SSR, shared SEO policies and Keplr walle
 
 ## 安装与运行
 
-使用 Node 24 LTS（至少 24.15.0）和 pnpm 12.18.0；版本要求见 `package.json`，锁文件需随依赖一同提交。
+先安装 [Git](https://git-scm.com/downloads) 和 [Node.js 24 LTS](https://nodejs.org/en/download)，Node 需要 24.15.0 或更新的 24.x。
 
 ```bash
-nvm install
-nvm use
-npm install -g pnpm@12.18.0
+npm install -g pnpm@12.26.0
+git clone https://github.com/nemo-crypto/Nuxt.js.git
+cd Nuxt.js
 pnpm install --frozen-lockfile
-cp .env.example .env
 pnpm dev
 ```
 
-开发地址：`http://localhost:9090`。按 [.env.example](.env.example) 配置站点 URL、链 API、WebSocket 和 OG 签名密钥。示例默认禁止索引，生产确认配置后将 `NUXT_SITE_INDEXABLE` 改为 `true`。
+打开 [http://localhost:9090](http://localhost:9090)。全新克隆无需配置 API，首页打开演示，可查看区块、交易、地址、验证人、命名空间和 Gas 样例，也可搜索和收藏。已有业务环境可以运行 `pnpm dev:demo` 强制开启样例模式。按 Ctrl+C 停止开发服务。
+
+- [Demo 操作手册](docs/demos.md)
+- [从零部署到 Vercel 与数据源配置](docs/deploy.md)
+- [架构与 SEO 设计](docs/architecture-seo.md)
 
 ```bash
 pnpm test             # canonical、索引策略、JSON-LD 和错误状态单测
@@ -35,7 +38,7 @@ pnpm test:seo         # 启动生产产物及模拟链 API，验证 HTTP / HTML
 pnpm preview
 ```
 
-`test:seo` 使用临时端口和随机签名密钥，结束后关闭进程，不连接真实链或钱包。运行前须先构建。当前没有独立 lint 或浏览器 E2E 脚本。
+`test:seo` 使用临时端口和随机签名密钥，结束后关闭进程，不连接真实链或钱包。运行前须先构建。生产冒烟测试覆盖实时模式的模拟 API 与无后端演示两种模式。
 
 ## 目录与职责
 
@@ -75,13 +78,13 @@ node .output/server/index.mjs
 |---|---|
 | `NUXT_SITE_URL` | 唯一正式站点 URL，统一 canonical、OG、robots 与 sitemap |
 | `NUXT_SITE_INDEXABLE` | 生产 `true`，预发布 `false` |
-| `NUXT_PUBLIC_API_BASE` | 索引 API 基址，默认 Nubit alphatestnet `/v1` |
+| `NUXT_PUBLIC_API_BASE` | 配置目标链的索引 API 基址 |
 | `NUXT_PUBLIC_WS_URL` | 对应链的 WebSocket 地址 |
 | `NUXT_APP_SECRET` | 至少 32 字符随机值，用于 OG 图片签名；多实例必须一致 |
 
 `NUXT_PUBLIC_*` 对浏览器可见，不能存放密钥。修改 API 时需同时核对钱包链配置 `app/services/chains.js`。旧的按访问域名选择网络逻辑已移除，部署不同网络需分别配置环境变量。
 
-[amplify.yml](amplify.yml) 固定 Node 24、pnpm 12.18.0 和冻结安装；Amplify SSR 仍需配置平台对应的 Nitro 适配和产物格式，不能仅上传 `.output/`。`pnpm generate` 不包含运行时 OG 渲染与动态 sitemap 服务，不是默认部署方案。
+[amplify.yml](amplify.yml) 固定 Node 24、pnpm 12.26.0 和冻结安装；Amplify SSR 仍需配置平台对应的 Nitro 适配和产物格式，不能仅上传 `.output/`。`pnpm generate` 不包含运行时 OG 渲染与动态 sitemap 服务，不是默认部署方案。
 
 ## 依赖与验证边界
 

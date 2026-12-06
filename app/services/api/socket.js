@@ -50,7 +50,7 @@ export const init = () => {
 }
 
 export const close = () => {
-	socket.close()
+	socket?.close()
 }
 
 export default { init, close }

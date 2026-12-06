@@ -1,6 +1,8 @@
+import { version } from "./package.json"
 import { nodePolyfills } from "vite-plugin-node-polyfills"
 
 export default defineNuxtConfig({
+	appConfig: { version },
 	components: [{ path: "~/components", extensions: ["vue"] }],
 	compatibilityDate: "2026-11-09",
 	experimental: {
@@ -12,8 +14,9 @@ export default defineNuxtConfig({
 	modules: ["@nuxtjs/sitemap", "@pinia/nuxt", "nuxt-og-image"],
 
 	site: {
-		url: "https://www.explorer.nubit.org",
-		name: "Nubit Explorer",
+		url: "https://explorer.example.com",
+		indexable: false,
+		name: "Chain Explorer",
 		defaultLocale: "en",
 		trailingSlash: false,
 	},
@@ -21,7 +24,7 @@ export default defineNuxtConfig({
 	sitemap: {
 		xsl: false,
 		sources: ["/api/__sitemap__/recent"],
-		exclude: ["/bookmarks", "/namespaces/treemap"],
+		exclude: ["/bookmarks", "/namespaces/treemap", "/demo"],
 	},
 
 	routeRules: {
@@ -32,8 +35,14 @@ export default defineNuxtConfig({
 	runtimeConfig: {
 		public: {
 			AMP: process.env.AMP,
-			apiBase: "https://alphatestnet-api.nubit.org/v1",
-			wsUrl: "wss://alphatestnet-api.nubit.org/v1/ws",
+			demo: "auto",
+			apiBase: "",
+			wsUrl: "",
+			keplrChain: "",
+			networkName: "Configured network",
+			coinSymbol: "TOKEN",
+			baseDenom: "utoken",
+			blobMessageType: "",
 		},
 	},
 
@@ -52,9 +61,9 @@ export default defineNuxtConfig({
 			link: [
 				{
 					id: "favicon",
-					href: "/favicon.ico",
+					href: "/img/explorer-mark.png",
 					rel: "icon",
-					type: "image/x-icon",
+					type: "image/png",
 				},
 				{
 					rel: "preload",

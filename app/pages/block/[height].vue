@@ -21,8 +21,8 @@ defineOgImage("BlockImage", {
 })
 
 useExplorerSeo({
-	title: () => `Block ${comma(block.value?.height)} - Nubit Explorer`,
-	description: () => `Nubit Block Height ${block.value?.height}. The timestamp, hash, proposer, metadata, gas used and transactions in the block.`,
+	title: () => `Block ${comma(block.value?.height)} - Chain Explorer`,
+	description: () => `Block height ${block.value?.height}. The timestamp, hash, proposer, metadata, gas used and transactions in the block.`,
 	dynamicImage: true,
 })
 </script>

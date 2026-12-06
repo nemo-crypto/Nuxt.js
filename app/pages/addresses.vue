@@ -11,9 +11,9 @@ import { comma } from "@/services/utils"
 import { fetchAddresses, fetchAddressesCount } from "@/services/api/address"
 
 useExplorerSeo({
-	title: () => "Addresses - Nubit Explorer",
-	description: () => "Addresses in the Nubit Blockchain. Hash, balance, first height, last height are shown.",
-	image: "/img/seo/addresses.png",
+	title: () => "Addresses - Chain Explorer",
+	description: () => "Addresses in the configured chain. Hash, balance, first height, last height are shown.",
+	image: "/img/seo/main.png",
 })
 
 const route = useRoute()

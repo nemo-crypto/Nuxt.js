@@ -18,7 +18,7 @@ const notificationsStore = useNotificationsStore()
 
 useExplorerSeo({
 	title: () => `My Bookmarks`,
-	description: () => "Manage your locally saved Nubit blocks, transactions, addresses and namespaces.",
+	description: () => "Manage your locally saved blocks, transactions, addresses and namespaces.",
 	noindex: true,
 })
 
@@ -65,7 +65,7 @@ const handleExport = () => {
 	const blob = new Blob([JSON.stringify(JSON.parse(localStorage.bookmarks), null, "\t")], { type: "text/json" })
 	const link = document.createElement("a")
 
-	link.download = "nubit_bookmarks.json"
+	link.download = "explorer_bookmarks.json"
 	link.href = window.URL.createObjectURL(blob)
 	link.dataset.downloadurl = ["text/json", link.download, link.href].join(":")
 

@@ -22,8 +22,8 @@ definePageMeta({
 })
 
 useExplorerSeo({
-	title: () => "Nubit Explorer",
-	description: () => "Explore Nubit blocks, transactions, addresses, validators and namespaces. Inspect data availability, blob activity and network fees.",
+	title: () => "Chain Explorer",
+	description: () => "Explore blocks, transactions, addresses, validators and namespaces. Inspect data availability, blob activity and network fees.",
 	image: "/img/seo/main.png",
 })
 
@@ -43,8 +43,8 @@ onBeforeMount(async () => {
 	<Flex direction="column" wide :class="$style.wrapper">
 		<Flex direction="column" gap="40" :class="$style.main">
 			<header>
-				<Text as="h1" size="24" weight="600" color="primary">Nubit Explorer</Text>
-				<p>Explore blocks, transactions and namespaces on the Nubit network.</p>
+				<Text as="h1" size="24" weight="600" color="primary">Chain Explorer</Text>
+				<p>Explore blocks, transactions and namespaces on the configured network.</p>
 			</header>
 			<Flex gap="20" :class="$style.small_tables">
 				<LatestPFBTable />

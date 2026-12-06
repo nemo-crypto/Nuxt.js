@@ -1,4 +1,5 @@
 <script setup>
+const blobMessageType = useRuntimeConfig().public.blobMessageType
 /** UI */
 import Modal from "@/components/ui/Modal.vue"
 import Input from "@/components/ui/Input.vue"
@@ -121,6 +122,7 @@ const handleUpload = (e, target) => {
 }
 
 const handleContinue = async () => {
+	if (!blobMessageType || !appStore.network?.feeCurrencies?.[0]) return
 	let [data, decodableBlob, length] = prepareBlob(
 		appStore.address,
 		namespace.value,
@@ -134,14 +136,14 @@ const handleContinue = async () => {
 
 	const proto = [
 		{
-			typeUrl: "/nubit.blob.v1.MsgSubmitBlobPayments",
+			typeUrl: blobMessageType,
 			value: data,
 		},
 	]
 	const stdFee = {
 		amount: [
 			{
-				denom: "unub",
+				denom: appStore.network.feeCurrencies[0].coinMinimalDenom,
 				amount: fee,
 			},
 		],
@@ -214,7 +216,7 @@ const handleContinue = async () => {
 
 					<Flex direction="column" gap="6" :class="$style.metadata">
 						<Text size="16" weight="600" color="yellowNew">
-							{{ appStore.balance }} NUB
+							{{ appStore.balance }} {{ appStore.network?.currencies?.[0]?.coinDenom }}
 							<!-- <Text size="13" weight="500" color="secondary">
 								${{ (appStore.balance * parseFloat(appStore.currentPrice.close)).toFixed(2) }}
 							</Text> -->

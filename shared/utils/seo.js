@@ -1,4 +1,4 @@
-export const SITE_NAME = "Nubit Explorer"
+export const SITE_NAME = "Chain Explorer"
 export const PRIVATE_PATHS = new Set(["/bookmarks", "/namespaces/treemap"])
 const TRACKING_PARAM = /^(utm_.+|gclid|dclid|fbclid|msclkid)$/i
 

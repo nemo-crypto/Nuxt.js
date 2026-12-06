@@ -12,7 +12,6 @@ import { Dropdown, DropdownItem, DropdownTitle } from "@/components/ui/Dropdown"
 import Tooltip from "@/components/ui/Tooltip.vue"
 import Button from "@/components/ui/Button.vue"
 import Kbd from "@/components/ui/Kbd.vue"
-import Connection from "@/components/Connection.vue"
 
 /** Store */
 import { useAppStore } from "@/store/app"
@@ -42,7 +41,7 @@ watch(
 				})
 			})
 		} else {
-			removeOutside()
+			removeOutside?.()
 		}
 	},
 )
@@ -93,7 +92,8 @@ const handleNavigate = (url) => {
 			<Flex align="center" gap="8">
 				<NuxtLink to="/">
 					<Flex align="center" gap="12">
-						<img :class="$style.logoNew" src="/img/logoNew.png" />
+						<img src="/img/explorer-mark.png" alt="" width="36" height="36" />
+						<Text size="16" weight="600" color="primary">Chain Explorer</Text>
 					</Flex>
 				</NuxtLink>
 			</Flex>
@@ -126,16 +126,8 @@ const handleNavigate = (url) => {
 			</Flex>
 
 			<Flex align="center" gap="20" :class="$style.menuRight">
-				<!-- <Connection  />  -->
-				
-				<a class="hvr-pulse-grow" href="https://twitter.com/Nubit_org" target="_blank">
-					<img width="20" height="20" src="/img/icon-twitter.svg" />
-				</a>
-				<a class="hvr-pulse-grow" href="https://discord.gg/nubit" target="_blank">
-					<img width="24" height="24" src="/img/icon-discord2.svg" />
-				</a>
-				<a class="hvr-pulse-grow" href="https://github.com/RiemaLabs" target="_blank">
-					<img width="24" height="24" src="/img/icon-github.svg" />
+				<a href="https://github.com/nemo-crypto/Nuxt.js" target="_blank" rel="noopener noreferrer" aria-label="Source on GitHub">
+					<img width="24" height="24" src="/img/icon-github.svg" alt="" />
 				</a>
 			</Flex>
 		</Flex>

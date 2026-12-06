@@ -1,4 +1,5 @@
 <script setup>
+const { baseDenom } = useRuntimeConfig().public
 /** UI */
 import Tooltip from "@/components/ui/Tooltip.vue"
 
@@ -34,7 +35,7 @@ onMounted(async () => {
 						<Text color="tertiary" height="140">
 							Each gas price level is the percentage of transactions in which gas price was set below a
 							specified value</Text>
-						<Text color="tertiary">Values in UNUB</Text>
+						<Text color="tertiary">Values in {{ baseDenom }}</Text>
 					</Flex>
 				</template>
 			</Tooltip>

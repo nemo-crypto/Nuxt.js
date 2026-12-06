@@ -17,7 +17,7 @@ defineOgImage("AddressImage", {
 })
 
 useExplorerSeo({
-	title: () => `Address ${address.value?.hash} - Nubit Explorer`,
+	title: () => `Address ${address.value?.hash} - Chain Explorer`,
 	description: () => `Address ${address.value?.hash} balance, transactions and other data.`,
 	dynamicImage: true,
 })

@@ -1,4 +1,6 @@
 <script setup>
+const { coinSymbol } = useRuntimeConfig().public
+import { splitAddress } from "@/services/utils/general"
 /** Services */
 import { abbreviate } from "@/services/utils"
 
@@ -32,7 +34,7 @@ const bgStyles = computed(() => {
 			<div :style="{ display: 'flex', alignItems: 'center' }">
 				<span :style="{ fontSize: '60px', color: 'rgba(255,255,255, 0.9)' }">validator</span>
 				<span :style="{ fontSize: '60px', color: 'rgba(255,255,255, 0.3)' }">('</span>
-				<span :style="{ fontSize: '40px', color: '#FF8351' }"> nubitvaloper•••{{ validator.address.slice(-4) }} </span>
+				<span :style="{ fontSize: '40px', color: '#FF8351' }"> {{ splitAddress(validator.address) }} </span>
 				<span :style="{ fontSize: '60px', color: 'rgba(255,255,255, 0.3)' }">')</span>
 			</div>
 
@@ -42,7 +44,7 @@ const bgStyles = computed(() => {
 
 			<div :style="{ display: 'flex', gap: '12px' }">
 				<span :style="{ fontSize: '40px', color: 'rgba(255,255,255, 0.3)' }">Voting Power: </span>
-				<span :style="{ fontSize: '40px', color: 'rgba(255,255,255, 0.6)' }">{{ abbreviate(validator.voting_power) }} NUB</span>
+				<span :style="{ fontSize: '40px', color: 'rgba(255,255,255, 0.6)' }">{{ abbreviate(validator.voting_power) }} {{ coinSymbol }}</span>
 			</div>
 		</div>
 		<div :style="{ display: 'flex', flexDirection: 'column', gap: '24px' }">

@@ -1,4 +1,5 @@
 <script setup>
+const { coinSymbol } = useRuntimeConfig().public
 /** Vendor */
 import { DateTime } from "luxon"
 
@@ -82,14 +83,14 @@ onMounted(async () => {
 
 							<Text class="animate__animated animate__fadeInDown" v-if="head" size="16" weight="600" noWrap
 								:class="$style.value">
-								{{ abbreviate(totalSupply) }} NUB
+								{{ abbreviate(totalSupply) }} {{ coinSymbol }}
 							</Text>
 							<Skeleton v-else w="55" h="16" />
 						</Flex>
 					</Flex>
 
 					<template #content>
-						<span class="rubik_font">{{ abbreviate(totalSupply) }} NUB </span>
+						<span class="rubik_font">{{ abbreviate(totalSupply) }} {{ coinSymbol }} </span>
 					</template>
 				</Tooltip>
 
@@ -129,14 +130,14 @@ onMounted(async () => {
 
 							<Text class="animate__animated animate__fadeInDown" v-if="head" size="16" weight="600" noWrap
 								:class="$style.value">
-								{{ abbreviate(parseInt(head.total_fee)) }} NUB
+								{{ abbreviate(parseInt(head.total_fee)) }} {{ coinSymbol }}
 							</Text>
 							<Skeleton v-else w="55" h="16" />
 						</Flex>
 					</Flex>
 
 					<template #content>
-							<span class="rubik_font">{{ comma(parseInt(head.total_fee)) }} NUB</span>
+							<span class="rubik_font">{{ comma(parseInt(head.total_fee)) }} {{ coinSymbol }}</span>
 					</template>
 				</Tooltip>
 
@@ -170,7 +171,7 @@ onMounted(async () => {
 					<Icon class="animate__animated animate__fadeInDown" name="coin" size="16" color="yellowNew" :class="$style.icon" />
 
 					<Flex align="center" gap="4">
-						<Text class="animate__animated animate__fadeInDown" size="16" weight="500" color="tertiary" noWrap :class="$style.key">NUB:</Text>
+						<Text class="animate__animated animate__fadeInDown" size="16" weight="500" color="tertiary" noWrap :class="$style.key">{{ coinSymbol }}:</Text>
 
 						<Text class="animate__animated animate__fadeInDown" v-if="price.value" size="16" weight="600" noWrap :class="$style.value"> ${{
 		price.value.toFixed(2) }}

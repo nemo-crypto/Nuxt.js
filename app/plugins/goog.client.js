@@ -1,6 +1,8 @@
+import { isDemoMode } from "#shared/utils/explorer-config.js"
 import Buffer from "buffer"
 
 export default defineNuxtPlugin((nuxtApp) => {
+	if (isDemoMode(useRuntimeConfig().public)) return
 	window.Buffer = Buffer
 
 	nuxtApp.hook("app:created", () => {

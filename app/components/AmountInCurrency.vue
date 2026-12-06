@@ -29,11 +29,12 @@ const props = defineProps({
 	},
 })
 
-const displayCurrency = ref("NUB")
+const { coinSymbol, baseDenom } = useRuntimeConfig().public
+const displayCurrency = ref(coinSymbol)
 
 const defaultAmount = {
-	unit: "unub",
-	currency: "NUB",
+	unit: baseDenom,
+	currency: coinSymbol,
 	decimal: 2,
 }
 
@@ -79,10 +80,10 @@ const calculatedAmount = computed(() => {
 
 	let tiaDisplay
 	let tiaExchange
-	if (finalAmount.amount.unit === 'unub') {
+	if (finalAmount.amount.unit === baseDenom) {
 		tiaExchange = finalAmount.amount.value / 1_000_000
 
-		if (finalAmount.amount.currency === "NUB") {
+		if (finalAmount.amount.currency === coinSymbol) {
 			tiaDisplay = finalAmount.amount.value / 1_000_000
 		} else {
 			tiaDisplay = finalAmount.amount.value
@@ -94,7 +95,7 @@ const calculatedAmount = computed(() => {
 
 	let amountConverted = tiaExchange * (currentPrice.value?.close ? currentPrice.value.close : 0)
 
-	if (displayCurrency.value === "NUB") {
+	if (displayCurrency.value === coinSymbol) {
 		finalAmount.display.show = {
 			value: amountToString(tiaDisplay, finalAmount.amount.decimal),
 			currency: finalAmount.amount.currency,

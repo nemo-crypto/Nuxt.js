@@ -1,4 +1,5 @@
 <script setup>
+const { baseDenom } = useRuntimeConfig().public
 /** Vendor */
 import { DateTime } from "luxon"
 import * as d3 from "d3"
@@ -279,7 +280,7 @@ onBeforeUnmount(() => {
 					>
 						<Flex align="center" gap="16">
 							<Text size="12" weight="600" color="secondary">Price</Text>
-							<Text size="12" weight="600" color="primary"> {{ tooltipText.toFixed(6) }} UNUB</Text>
+							<Text size="12" weight="600" color="primary"> {{ tooltipText.toFixed(6) }} {{ baseDenom }}</Text>
 						</Flex>
 					</Flex>
 				</div>

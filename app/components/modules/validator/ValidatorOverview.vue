@@ -1,4 +1,5 @@
 <script setup>
+const { coinSymbol } = useRuntimeConfig().public
 /** UI */
 import Button from "@/components/ui/Button.vue"
 import Tooltip from "@/components/ui/Tooltip.vue"
@@ -294,7 +295,7 @@ watch(
 						<Flex align="center" justify="between">
 							<Text size="12" weight="600" color="yellowNew" :class="$style.txDetailsName">Voting Power</Text>
 							<div :class="$style.txDetailsValue">
-								<AmountInCurrency :amount="{ value: validator.voting_power, unit: 'NUB' }"
+								<AmountInCurrency :amount="{ value: validator.voting_power, unit: coinSymbol }"
 								:styles="{ amount: { color: 'tertiary' } }" />
 							</div>
 						</Flex>

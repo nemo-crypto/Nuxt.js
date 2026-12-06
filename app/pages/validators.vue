@@ -16,9 +16,9 @@ import { useAppStore } from "@/store/app"
 const appStore = useAppStore()
 
 useExplorerSeo({
-	title: () => "Validators - Nubit Explorer",
-	description: () => "Validators in the Nubit Blockchain. Validators name, description, rates, blocks, uptime, social links, contacts are shown.",
-	image: "/img/seo/validators.png",
+	title: () => "Validators - Chain Explorer",
+	description: () => "Validators in the configured chain. Validators name, description, rates, blocks, uptime, social links, contacts are shown.",
+	image: "/img/seo/main.png",
 })
 
 const route = useRoute()
