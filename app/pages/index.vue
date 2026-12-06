@@ -34,7 +34,10 @@ onBeforeMount(async () => {
 	}
 
 	const data = await fetchLatestBlocks({ limit: 15 })
-	appStore.latestBlocks = data || []
+	if (Array.isArray(data)) {
+		const liveHeights = new Set(appStore.latestBlocks.map(block => String(block.height)))
+		appStore.latestBlocks = [...appStore.latestBlocks, ...data.filter(block => !liveHeights.has(String(block.height)))].slice(0, 15)
+	}
 	appStore.isLatestBlocksLoaded = true
 })
 </script>

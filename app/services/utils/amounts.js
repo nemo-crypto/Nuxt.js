@@ -23,7 +23,6 @@ export const comma = (target, symbol = ",", fixed = 2) => {
 			.split(".")[0]
 			.toString()
 			.replace(/\B(?=(\d{3})+(?!\d))/g, symbol)}.${num.split(".")[1]}`
-		x
 	} else {
 		return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, symbol)
 	}

@@ -1,6 +1,5 @@
 import Long from "long"
-import Base64 from "crypto-js/enc-base64"
-import Hex from "crypto-js/enc-hex"
+import { Buffer } from "buffer"
 
 import { AuthInfo, Fee, TxBody, TxRaw, SignerInfo } from "./proto/gen/tx"
 import { SignMode } from "./proto/gen/signing"
@@ -244,5 +243,5 @@ export const broadcastTxSync = async (chainId, tx) => {
 
 export const fromHexString = (hexString) => Uint8Array.from(hexString.match(/.{1,2}/g).map((byte) => parseInt(byte, 16)))
 function decodeSignature(s) {
-	return fromHexString(Base64.parse(s).toString(Hex))
+	return Uint8Array.from(Buffer.from(s, "base64"))
 }

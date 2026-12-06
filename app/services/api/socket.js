@@ -1,56 +1,52 @@
-/** Services */
-import { useSocketURL } from "../config"
+const blockLimit = 15
 
-/** Store */
-import { useAppStore } from "@/store/app"
+export function connectExplorerSocket(url, store, WebSocketClient = WebSocket) {
+	let socket
+	let retry
+	let stopped = false
+	let delay = 1000
 
-export let socket = null
+	function connect() {
+		const connection = new WebSocketClient(url)
+		socket = connection
+		connection.addEventListener("open", () => {
+			if (stopped || socket !== connection) return
+			delay = 1000
+			for (const channel of ["head", "blocks"]) {
+				connection.send(JSON.stringify({ method: "subscribe", body: { channel } }))
+			}
+		})
+		connection.addEventListener("message", ({ data }) => {
+			if (stopped || socket !== connection || typeof data !== "string") return
+			try {
+				const message = JSON.parse(data)
+				const { channel, body } = message || {}
+				if (!body || typeof body !== "object" || Array.isArray(body)) return
+				if (channel === "head") store.lastHead = body
+				if (channel === "blocks" && body.height != null) {
+					const height = String(body.height)
+					store.latestBlocks = [body, ...store.latestBlocks.filter(block => String(block.height) !== height)].slice(0, blockLimit)
+				}
+			} catch {
+				// Ignore frames outside the explorer subscription protocol.
+			}
+		})
+		connection.addEventListener("close", () => {
+			if (stopped || socket !== connection) return
+			retry = setTimeout(connect, delay)
+			delay = Math.min(delay * 2, 30_000)
+		})
+	}
 
-export const init = () => {
-	const appStore = useAppStore()
+	const endpoint = new URL(url)
+	if (!["ws:", "wss:"].includes(endpoint.protocol) || endpoint.username || endpoint.password || endpoint.hash) {
+		throw new Error("Invalid explorer WebSocket URL")
+	}
+	connect()
 
-	socket = new WebSocket(useSocketURL())
-
-	socket.addEventListener("open", (e) => {
-		/** Head Subscription */
-		socket.send(
-			JSON.stringify({
-				method: "subscribe",
-				body: {
-					channel: "head",
-				},
-			}),
-		)
-
-		/** Blocks Subscription */
-		socket.send(
-			JSON.stringify({
-				method: "subscribe",
-				body: {
-					channel: "blocks",
-				},
-			}),
-		)
-	})
-
-	socket.addEventListener("message", (e) => {
-		const data = JSON.parse(e.data)
-		if (data.channel === 'head') {
-			appStore.lastHead = data.body;
-			// setTimeout(() => {
-			// 	appStore.lastHead.pop();
-			// }, 1000);
-		} else if (data.channel === 'blocks') {
-			appStore.latestBlocks.unshift(data.body);
-			setTimeout(() => {
-				appStore.latestBlocks.pop();
-			}, 1000);
-		}
-	})
+	return () => {
+		stopped = true
+		clearTimeout(retry)
+		socket.close()
+	}
 }
-
-export const close = () => {
-	socket?.close()
-}
-
-export default { init, close }
