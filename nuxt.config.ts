@@ -24,10 +24,11 @@ export default defineNuxtConfig({
 	sitemap: {
 		xsl: false,
 		sources: ["/api/__sitemap__/recent"],
-		exclude: ["/bookmarks", "/namespaces/treemap", "/demo"],
+		exclude: ["/bookmarks", "/namespaces/treemap", "/demo", "/demo/trading"],
 	},
 
 	routeRules: {
+		"/demo/trading": { headers: { "X-Robots-Tag": "noindex, follow", "Cache-Control": "private, no-store" } },
 		"/bookmarks": { headers: { "X-Robots-Tag": "noindex, follow" } },
 		"/namespaces/treemap": { headers: { "X-Robots-Tag": "noindex, follow" } },
 	},
@@ -36,6 +37,7 @@ export default defineNuxtConfig({
 		public: {
 			AMP: process.env.AMP,
 			demo: "auto",
+			tradingPublicData: false,
 			apiBase: "",
 			wsUrl: "",
 			keplrChain: "",
@@ -88,6 +90,12 @@ export default defineNuxtConfig({
 	},
 
 	hooks: {
+		"build:manifest"(manifest) {
+			// 避免浏览器为未打开的弹窗和编辑器预取脚本，仍保留实际使用时的动态导入。
+			for (const [id, chunk] of Object.entries(manifest)) {
+				if (/ModalsManager\.vue|services\/editor\/viewer\.js/.test(id)) chunk.prefetch = false
+			}
+		},
 		"vite:extendConfig"(config, { isClient }) {
 			if (isClient) {
 				config.plugins ||= []

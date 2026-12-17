@@ -10,7 +10,7 @@ const saved = ref<string[]>([])
 const mounted = ref(false)
 const allRecords = categories.flatMap(category => category.records)
 const sections = [...categories.map(({ key, label }) => ({ key, label })), { key: "bookmarks", label: "Bookmarks" }]
-const section = computed(() => sections.find(item => item.key === route.query.view) || sections[0])
+const section = computed(() => sections.find(item => item.key === route.query.view) || sections[0]!)
 const records = computed(() => {
 	const query = search.value.trim().toLowerCase()
 	if (query) return allRecords.filter(record => [record.id, record.title].some(value => value.toLowerCase().includes(query)))
@@ -41,6 +41,7 @@ function toggleBookmark(id: string) {
 			<p class="label">Demo mode · Sample data</p>
 			<h1>Chain Explorer</h1>
 			<p>Browse sample blocks, transactions, addresses, validators, namespaces and gas fees.</p>
+		<NuxtLink to="/demo/trading" no-prefetch>TradingView chart lab →</NuxtLink>
 		</header>
 		<nav aria-label="Explorer sections">
 			<NuxtLink v-for="item in sections" :key="item.key" :to="{ path: '/demo', query: { view: item.key } }"

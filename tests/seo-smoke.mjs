@@ -27,7 +27,7 @@ const apiBase = `http://127.0.0.1:${api.address().port}/v1`
 
 async function startApp(indexable, demo = false) {
 	const child = spawn(process.execPath, [".output/server/index.mjs"], {
-		env: { ...process.env, HOST: "127.0.0.1", PORT: "0", NUXT_SITE_URL: site, NUXT_SITE_INDEXABLE: String(indexable), NUXT_PUBLIC_DEMO: String(demo), NUXT_PUBLIC_API_BASE: apiBase, NUXT_APP_SECRET: randomBytes(32).toString("hex") },
+		env: { ...process.env, HOST: "127.0.0.1", PORT: "0", NUXT_SITE_URL: site, NUXT_SITE_INDEXABLE: String(indexable), NUXT_PUBLIC_DEMO: String(demo), NUXT_PUBLIC_TRADING_PUBLIC_DATA: "false", NUXT_PUBLIC_API_BASE: apiBase, NUXT_APP_SECRET: randomBytes(32).toString("hex") },
 		stdio: ["ignore", "pipe", "pipe"],
 	})
 	let logs = ""
@@ -96,6 +96,7 @@ try {
 	assert.match(bookmarks.res.headers.get("x-robots-tag"), /noindex/)
 	assert.match(meta(bookmarks.body, "robots"), /noindex/)
 	const sitemap = (await get(app, "/sitemap.xml")).body
+	assert.ok(!sitemap.includes("/demo/trading"))
 	assert.ok(sitemap.includes(`${site}/blocks`))
 	assert.ok(sitemap.includes(`${site}/block/123`))
 	assert.ok(!sitemap.includes("/bookmarks") && !sitemap.includes("/namespaces/treemap"))
@@ -118,6 +119,7 @@ try {
 	assert.match(preview.res.headers.get("x-robots-tag"), /noindex/)
 	assert.match(meta(preview.body, "robots"), /noindex/)
 	await get(app, "/demo", 404)
+	await get(app, "/demo/trading", 404)
 	await stopApp(app)
 	const requestCount = requests.length
 	app = await startApp(true, true)
@@ -126,6 +128,11 @@ try {
 	const demo = await get(app, "/demo?view=transactions&record=DEMO-TX-002")
 	assert.match(demo.res.headers.get("x-robots-tag"), /noindex/)
 	assert.match(demo.body, /Demo mode/)
+	const trading = await get(app, "/demo/trading?pair=ETHUSDT&interval=1h")
+	assert.match(trading.body, /ETHUSDT 1h candles and volume/)
+	assert.match(trading.body, /<svg[^>]+ETHUSDT/)
+	assert.match(trading.res.headers.get("x-robots-tag"), /noindex/)
+	await get(app, "/demo/trading?pair=bad", 404)
 	assert.match(demo.body, /Insufficient balance/)
 	assert.match((await get(app, "/robots.txt")).body, /Disallow: \/\n/)
 	assert.equal(requests.length, requestCount, "Demo must not request the configured indexer")

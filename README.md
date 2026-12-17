@@ -18,7 +18,11 @@ Nuxt 4 + Vue 3 blockchain explorer with SSR, shared SEO policies and Keplr walle
 1. 用 `pnpm dev:demo` 打开区块列表，复制一条区块标识。分别从列表、搜索和直接刷新详情页进入，确认三种方式得到相同的记录。
 2. 切换到实际数据源后，若样例可用而实际页面为空，先核对 `NUXT_PUBLIC_API_BASE`，再记录详情请求的 URL、状态码和响应结构。
 
-[Demo 操作手册](docs/demos.md)
+### TradingView K 线与 SSR
+
+运行 `pnpm dev:demo`，打开 [交易实验页](http://localhost:9090/demo/trading)。支持 3 个币对、5 个周期、MA20、成交量、历史分页、回放与止盈止损预览。直接刷新或禁用 JavaScript 仍可查看 SVG 行情图。默认使用样本，运行 `NUXT_PUBLIC_TRADING_PUBLIC_DATA=true pnpm dev:demo` 可读取公开现货行情。所有委托仅在本地预览。
+
+[场景、数据接入和性能测试](docs/trading.md) · [Demo 操作手册](docs/demos.md)
 
 ### 找出交易详情如何处理不存在的记录
 

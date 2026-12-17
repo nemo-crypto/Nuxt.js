@@ -12,7 +12,8 @@ export const transaction = {
 	fields: { Status: "Success", Sender: "demo-alice", Recipient: "demo-bob", Amount: "2 DEMO", Fee: "0.02 DEMO", Block: "123" },
 }
 
-export const categories = [
+type DemoRecord = { id: string; title: string; summary: string; fields: Record<string, string> }
+export const categories: { key: string; label: string; records: DemoRecord[] }[] = [
 	{ key: "blocks", label: "Blocks", records: [block] },
 	{ key: "transactions", label: "Transactions", records: [transaction, {
 		id: "DEMO-TX-002", title: "Transaction DEMO-TX-002", summary: "Failed · Insufficient balance",

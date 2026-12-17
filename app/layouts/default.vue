@@ -1,4 +1,6 @@
 <script setup>
+import "hover.css"
+import "animate.css"
 import CommandMenuNew from "@/components/cmd/CommandMenuNew.vue"
 </script>
 

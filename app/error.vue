@@ -3,7 +3,7 @@
 import { fetchHead } from "@/services/api/main"
 
 /** Components */
-import ModalsManager from "@/components/modals/ModalsManager.vue"
+const ModalsManager = defineAsyncComponent(() => import("@/components/modals/ModalsManager.vue"))
 
 /** UI */
 import Button from "@/components/ui/Button.vue"

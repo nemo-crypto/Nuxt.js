@@ -11,10 +11,13 @@
 		"preview": "nuxt preview",
 		"postinstall": "nuxt prepare",
 		"test": "node --test tests/*.test.mjs",
+		"test:trading": "playwright test tests/trading.spec.ts",
+		"bench:trading": "node tests/measure-trading.mjs",
 		"test:seo": "node tests/seo-smoke.mjs",
 		"dev:demo": "cross-env NUXT_PUBLIC_DEMO=true PORT=9090 nuxt dev"
 	},
 	"devDependencies": {
+		"@playwright/test": "1.65.1",
 		"@nuxt/devtools": "4.3.0",
 		"cross-env": "10.1.0",
 		"nuxt": "4.7.1",
@@ -33,6 +36,8 @@
 		"@pinia/nuxt": "1.0.3",
 		"@vueuse/core": "15.1.0",
 		"animate.css": "4.1.1",
+		"bignumber.js": "11.1.5",
+		"lightweight-charts": "5.4.0",
 		"buffer": "6.0.3",
 		"codemirror": "6.0.2",
 		"d3": "7.9.2",

@@ -1,0 +1,246 @@
+.shell {
+	--border: #283848;
+	--mint: #72e2c4;
+	background: #0a1018;
+	color: #c3d0db;
+	min-height: 100vh;
+	padding: clamp(14px, 3vw, 44px);
+	font-family: system-ui, sans-serif;
+	font-variant-numeric: tabular-nums;
+}
+.wrap {
+	max-width: 1460px;
+	margin: auto;
+}
+.shell header,
+.row,
+.shell nav,
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+.shell header,
+.row {
+	justify-content: space-between;
+	margin-bottom: 18px;
+}
+.shell header {
+	border-bottom: 1px solid var(--border);
+	padding-bottom: 20px;
+	margin-bottom: 28px;
+}
+.shell header span,
+.shell footer,
+.shell label,
+.row span {
+	color: #a4b6c7;
+}
+.shell a {
+	color: var(--mint);
+}
+.shell h1,
+.shell strong {
+	font-size: clamp(24px, 3vw, 34px);
+	font-weight: 600;
+	letter-spacing: -0.04em;
+}
+.shell h1 {
+	color: #f4f8fb;
+	margin: 18px 0 0;
+}
+.shell h2 {
+	font-size: 20px;
+	font-weight: 600;
+	margin-bottom: 18px;
+}
+.shell nav a,
+.shell button {
+	color: #bed0de;
+	background: #192735;
+	border: 1px solid transparent;
+	padding: 10px 13px;
+	border-radius: 8px;
+	cursor: pointer;
+	text-decoration: none;
+	transition:
+		background-color 0.16s,
+		color 0.16s;
+}
+.shell nav a:hover,
+.shell button:hover {
+	background: #263f50;
+}
+.shell [aria-current],
+.shell button[aria-pressed="true"] {
+	color: var(--mint);
+	background: #153633;
+	border-color: #30625a;
+}
+.shell :focus-visible {
+	outline: 2px solid #f9be65;
+	outline-offset: 3px;
+}
+.grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 300px;
+	gap: 16px;
+}
+.shell fieldset,
+.shell section,
+.shell aside {
+	min-width: 0;
+}
+.shell section,
+.shell aside {
+	padding: 20px;
+	background: #101922;
+	border: 1px solid var(--border);
+	border-radius: 16px;
+}
+.shell aside {
+	height: 100%;
+}
+.shell aside button {
+	flex: 1;
+}
+.shell aside button:nth-child(2)[aria-pressed="true"] {
+	background: #45232d;
+	border-color: #934858;
+	color: #ff9fa8;
+}
+.shell label,
+.shell aside p {
+	display: block;
+	margin: 20px 0;
+	overflow-wrap: anywhere;
+}
+.shell p {
+	line-height: 1.75;
+}
+.shell input {
+	display: block;
+	width: 100%;
+	padding: 12px;
+	border-radius: 8px;
+	color: white;
+	background: #0a1018;
+	border: 1px solid #394d61;
+	font-size: 16px;
+	margin-top: 7px;
+}
+.shell button.primary {
+	background: var(--mint);
+	color: #092c24;
+	width: 100%;
+	font-weight: 600;
+	padding: 13px;
+}
+.shell button:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+.plot {
+	position: relative;
+	height: clamp(360px, 52vh, 640px);
+}
+.plot > svg,
+.plot > div {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.shell footer {
+	margin-top: 18px;
+	font-size: 13px;
+}
+@media (max-width: 920px) {
+	.grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.shell section {
+		padding: 12px;
+	}
+	.shell nav a {
+		padding: 10px;
+	}
+	.row {
+		margin-bottom: 12px;
+	}
+	.plot {
+		height: 350px;
+	}
+}
+.shell button {
+	width: auto;
+	height: auto;
+	min-height: 40px;
+	line-height: 1.35;
+}
+.shell input {
+	height: 48px;
+}
+.shell button.primary {
+	height: 46px;
+	width: 100%;
+}
+.history {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	padding-top: 12px;
+	border-top: 1px solid var(--border);
+	color: #a4b6c7;
+}
+.history time {
+	margin-left: auto;
+}
+.shell button[aria-expanded] {
+	width: 100%;
+	margin-bottom: 12px;
+}
+.shell button[aria-expanded="true"] {
+	color: var(--mint);
+}
+.outcome {
+	line-height: 1.75;
+	margin-bottom: 16px;
+}
+.outcome div:first-child {
+	color: var(--mint);
+}
+.outcome div:nth-child(2) {
+	color: #ff9fa8;
+}
+.outcome small {
+	color: #a4b6c7;
+}
+@media (min-width: 921px) {
+	.grid > section {
+		display: flex;
+		flex-direction: column;
+	}
+	.plot {
+		flex: 1 0 auto;
+	}
+}
+.shell fieldset {
+	padding: 0;
+	margin: 0;
+	border: none;
+}
+.shell button,
+.shell input {
+	font-family: inherit;
+}
+.shell button {
+	font-size: 14px;
+}
+.shell a:focus-visible,
+.shell button:focus-visible {
+	outline: 2px solid var(--mint);
+	outline-offset: 3px;
+}

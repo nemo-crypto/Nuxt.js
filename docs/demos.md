@@ -13,3 +13,7 @@
 | 搜索与收藏 | 搜索 `DEMO-TX-001`，点 Bookmark，再打开 Bookmarks | 看见收藏记录。刷新后仍可查看或移除 |
 
 样例模式使用固定数据。实时区块推送、真实 Gas 估算和 Keplr 签名需要配置对应链的数据源及测试钱包。 [接入说明](deploy.md#配置实时浏览器)
+
+## K 线交易实验
+
+从演示首页进入 [TradingView chart lab](http://localhost:9090/demo/trading)。[查看历史回放、公开行情接入与故障演练](trading.md)。

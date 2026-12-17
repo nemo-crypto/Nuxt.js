@@ -1,13 +1,11 @@
 <script setup>
 import { isDemoMode } from "#shared/utils/explorer-config.js"
 
-import "hover.css"
-import "animate.css"
 /** Services */
 import { connectExplorerSocket } from "@/services/api/socket"
 
 /** Components */
-import ModalsManager from "@/components/modals/ModalsManager.vue"
+const ModalsManager = defineAsyncComponent(() => import("@/components/modals/ModalsManager.vue"))
 
 /** API */
 import { fetchGasPrice } from "@/services/api/gas"
